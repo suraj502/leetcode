@@ -1,22 +1,19 @@
 class Solution {
 public:
+//n-k-i-1
     int maxScore(vector<int>& cardPoints, int k) {
-        int ls=0;
-         int rs=0; 
-         int n=cardPoints.size();
-         for(int i=0;i<k;i++){
-            ls+=cardPoints[i];
-
-         }
-         int maxi=ls;
-         int z=n-1;
-         for (int j=k-1;j>=0;j--){
-          ls=ls-cardPoints[j];
-          rs+=cardPoints[z];
-          maxi=max(maxi,ls+rs);
-          z--;
-         
-    }
-    return maxi;
+        int ans=0;
+        int n=cardPoints.size();
+        for(int i=0; i<k;i++){
+            ans+=cardPoints[i];
+        }
+        if(n==k)return ans;
+        int maxi=ans;
+        for(int i=0;i<k;i++){
+            ans-=cardPoints[k-i-1];
+            ans+=cardPoints[n-i-1];
+            maxi=max(maxi,ans);
+        }
+        return maxi;
     }
 };
